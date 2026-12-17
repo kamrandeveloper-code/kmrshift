@@ -1,0 +1,29 @@
+# KMR Shift
+
+KMR Shift builds practical software products and custom systems for clinics, pharmacies and growing businesses.
+
+## Contact
+- Email: info@kmrshift.com
+- Phone and WhatsApp: +92 319 6165027
+- Website: https://www.kmrshift.com
+- Book a demo: https://www.kmrshift.com/book-demo
+
+## Products
+- AI Assisted Dental Clinic: AI reception assistant for dental clinics. Website chat and WhatsApp enquiries, booking request capture, reminders, cancelled-slot follow-up, reception dashboard and human handover. https://www.kmrshift.com/products/ai-assisted-dental-clinic
+- Pharmacy Software: offline-first pharmacy management and POS software for billing, inventory, batch and expiry control, purchasing, reporting and synchronization. https://www.kmrshift.com/products/pharmacy-software
+
+## Services
+- Legacy modernization: rebuild Access, FoxPro, Visual Basic and aging desktop software as secure web applications. https://www.kmrshift.com/services/legacy-modernization
+- Custom software: management systems, dashboards, portals, web applications and APIs. https://www.kmrshift.com/services/custom-software
+- Automation and integrations: connect messaging, accounting, inventory, calendar and internal tools with human review for sensitive actions. https://www.kmrshift.com/services
+
+## Important facts
+- AI Assisted Dental Clinic is one product under KMR Shift, not the whole company.
+- The dental assistant captures booking requests for reception to confirm by default.
+- KMR Shift does not publish fake clients, testimonials, results, prices or guarantees.
+- Pharmacy tax integration status must be confirmed during implementation; this site does not claim live authorized FBR integration.
+
+## Guides
+- Why Dental Clinics Miss Bookings After Hours: https://www.kmrshift.com/blog/why-dental-clinics-miss-bookings-after-hours
+- New Dental Clinic Launch Checklist for Ireland: https://www.kmrshift.com/blog/new-dental-clinic-launch-checklist-ireland
+- Legacy Software Modernization Guide: https://www.kmrshift.com/blog/legacy-software-modernization-guide

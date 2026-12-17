@@ -154,7 +154,7 @@ Source: `src/components/contact.tsx` (section id `#contact`) and `src/components
 | H2 ("legacy system" in brand colour) | Tell us about your legacy system. | |
 | Body | Share what you run today and where it’s holding you back. We’ll come back with an honest assessment — no obligation. | |
 | Contact label *(displayed uppercase)* | Email | |
-| Email link | hello@kmrshift.com | |
+| Email link | info@kmrshift.com | |
 | Phone label *(displayed uppercase)* | Phone | |
 | Phone link | +92 319 6165027 | |
 | WhatsApp label *(displayed uppercase)* | WhatsApp | |
@@ -174,7 +174,7 @@ Source: `src/components/contact.tsx` (section id `#contact`) and `src/components
 | Helper / status line (idle) | We reply within one business day. | |
 | Button (primary, submit) | Send Message → | |
 | Button — sending state | Sending… → | |
-| Error message (replaces helper line) | Something went wrong. Please email us at hello@kmrshift.com. | |
+| Error message (replaces helper line) | Something went wrong. Please email us at info@kmrshift.com. | |
 
 ### 6c. Success state (replaces the form after sending)
 
@@ -202,7 +202,7 @@ Source: `src/components/site-footer.tsx` (nav labels and email from `src/lib/sit
 | Nav link 4 | About | |
 | Nav link 5 | Contact | |
 | Contact heading *(displayed uppercase)* | Contact | |
-| Email link | hello@kmrshift.com | |
+| Email link | info@kmrshift.com | |
 | Phone link | +92 319 6165027 | |
 | WhatsApp link | WhatsApp (SR-only suffix: "(opens WhatsApp)") | |
 | Copyright *(displayed uppercase; year is generated)* | © 2026 KMR Shift. All rights reserved. | |
@@ -215,7 +215,7 @@ Source: `src/components/site-footer.tsx` (nav labels and email from `src/lib/sit
 **Placeholder or unverified claims**
 
 - **Metrics need substantiation.** "140ms" avg latency reduction, "$2.4M" saved in licensing fees, "99.99%" uptime commitment and "12-Week" average deployment cycle all look like placeholders. None has a source, a time frame or any context ("140ms" reduced from what? $2.4M saved in total, or per client?). The 99.99% figure reads like an SLA promise, so check that it is legally backed.
-- **Placeholder email.** `hello@kmrshift.com` is marked in the code as "Replace with the real inbox before launch." It appears in four places: the contact intro, the error message and the footer (plus the mailto links).
+- **Placeholder email.** `info@kmrshift.com` is marked in the code as "Replace with the real inbox before launch." It appears in four places: the contact intro, the error message and the footer (plus the mailto links).
 - **Other claims to verify:** "zero integrity loss" (Capabilities), "typically executed inside a single weekend window" (Approach), "reply within one business day" (said twice) and "no obligation."
 - **"Sys.status — operational"** in the footer is hard-coded and not tied to any real status. Decide whether it should stay as a design flourish.
 

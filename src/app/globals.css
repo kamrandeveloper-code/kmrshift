@@ -5,14 +5,14 @@
 :root {
   --brand: #fd3e08;
   --brand-hover: #e23505;
-  --brand-foreground: #ffffff;
+  --brand-foreground: #09090b;
 
   --paper: #f4f4f5;
   --surface: #ffffff;
   --obsidian: #09090b;
 
   --foreground: var(--obsidian);
-  --muted: #71717a;
+  --muted: #66666e;
 
   --rule: rgb(9 9 11 / 0.12);
   --rule-inverse: rgb(244 244 245 / 0.15);
