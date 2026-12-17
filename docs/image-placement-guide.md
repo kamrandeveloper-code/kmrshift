@@ -17,7 +17,7 @@ All images below are already downloaded, optimized and placed in the site. To re
 | `public/images/blog-new-clinic.webp` | 1200 x 800 | Ireland new clinic article card and hero | Bright new dental clinic interior |
 | `public/images/blog-legacy-modernization.webp` | 1200 x 800 | Legacy modernization article card and hero | Old desktop computer, clean composition |
 | `public/images/apis-integrations.webp` | 1400 x 1000 | Services APIs card, web applications visual, web/app APIs card | Engineer connecting systems/server cables, no visible logos |
-| `public/images/automation-workflow.webp` | 1400 x 1000 | Services Automation card, #automation hero visual, 404 | Team mapping workflow/process on a wall, bright and human |
+| `public/images/automation-workflow.webp` | 1400 x 1000 | Automation page hero, Services Automation card and section, 404 | Team mapping workflow/process on a wall, bright and human |
 | `public/images/database-migration.webp` | 1400 x 1000 | Services Database Migration card, privacy hero | Secure server room/data infrastructure, clean aisle |
 | `public/images/og-kmrshift.jpg` | 1200 x 630 | Open Graph and Twitter sharing image | KMR Shift logo, short headline and software-team background; keep text inside safe margins |
 

@@ -23,8 +23,8 @@ export default function ServicesPage() {
         { title: "Legacy Modernization", description: "Rebuild desktop and aging systems as secure web applications while preserving business logic and data history.", href: "/services/legacy-modernization", image: siteImages.legacy },
         { title: "Custom Software", description: "Management systems, dashboards, portals and internal tools shaped around your exact workflow.", href: "/services/custom-software", image: siteImages.dashboard },
         { title: "Web & App Development", description: "Business websites, web applications, cross-platform mobile apps, e-commerce, dashboards and APIs with SEO, AEO and GEO structure.", href: "/services/web-app-development", image: siteImages.webApp },
-        { title: "APIs & Integrations", description: "Connect accounting, messaging, payment, calendar, inventory and internal systems through reliable APIs.", href: "#automation", image: siteImages.apis },
-        { title: "Automation", description: "Automate reminders, approvals, data movement and status updates while keeping human review where it matters.", href: "#automation", image: siteImages.automation },
+        { title: "APIs & Integrations", description: "Connect accounting, messaging, payment, calendar, inventory and internal systems through reliable APIs.", href: "/services/automation", image: siteImages.apis },
+        { title: "Automation", description: "Automate reminders, approvals, data movement and status updates while keeping human review where it matters.", href: "/services/automation", image: siteImages.automation },
         { title: "Database Migration", description: "Clean and move legacy data with mapping, validation and reconciliation before cutover.", href: "/services/legacy-modernization#data", image: siteImages.database },
       ]} />
     </div></section>
@@ -39,6 +39,7 @@ export default function ServicesPage() {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {["Reminder sent", "Approval routed", "Stock synced", "Exception flagged"].map((item, index) => <li key={item} data-reveal style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties} className="workflow-chip flex min-h-12 items-center gap-3 border border-rule bg-surface px-4 py-3 text-sm font-semibold text-obsidian"><span aria-hidden="true" className="pulse-dot size-2 shrink-0 rounded-full bg-brand" />{item}<span aria-hidden="true" className="ml-auto text-brand">✓</span></li>)}
           </ul>
+          <div className="mt-8 flex flex-wrap gap-3"><a href="/services/automation" className="inline-flex min-h-12 items-center rounded-md bg-brand px-5 py-3 font-semibold text-obsidian transition hover:-translate-y-0.5">Explore Automation <span aria-hidden="true" className="ml-2">→</span></a><a href="/book-demo" className="inline-flex min-h-12 items-center rounded-md border border-obsidian/20 bg-surface px-5 py-3 font-semibold text-obsidian transition hover:-translate-y-0.5">Book a Demo</a></div>
         </div>
         <div className="relative lg:col-span-7">
           <div aria-hidden="true" className="absolute -inset-3 -z-10 -rotate-1 rounded-md border border-brand/35" />

@@ -10,8 +10,8 @@ export type VisualImage = { src: string; width: number; height: number; alt: str
 
 export function VisualCard({ image, label, chips = [], priority = false, className = "" }: { image: VisualImage; label: string; chips?: readonly string[]; priority?: boolean; className?: string }) {
   return (
-    <figure data-reveal className={`image-zoom group relative overflow-hidden rounded-md border border-obsidian/15 bg-obsidian shadow-frame-raised ${className}`}>
-      <Image src={image.src} width={image.width} height={image.height} alt={image.alt} sizes="(min-width: 1024px) 560px, 92vw" priority={priority} className="aspect-[7/5] h-auto w-full object-cover" />
+    <figure {...(priority ? {} : { "data-reveal": true })} className={`image-zoom group relative overflow-hidden rounded-md border border-obsidian/15 bg-obsidian opacity-100 shadow-frame-raised ${priority ? "hero-visual" : ""} ${className}`}>
+      <Image src={image.src} width={image.width} height={image.height} alt={image.alt} sizes="(min-width: 1024px) 560px, 92vw" priority={priority} fetchPriority={priority ? "high" : undefined} className="block aspect-[7/5] h-auto min-h-[260px] w-full object-cover opacity-100 sm:min-h-[340px]" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-obsidian/5 to-transparent" />
       <div aria-hidden="true" className="animate-glow absolute -right-16 -top-16 size-48 rounded-full bg-brand/35 blur-3xl" />
       <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-5 text-paper sm:p-6">

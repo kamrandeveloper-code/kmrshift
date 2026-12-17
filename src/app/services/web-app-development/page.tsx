@@ -46,7 +46,7 @@ export default function WebAppDevelopmentPage() {
         { title: "Mobile App Development", description: "Cross-platform apps for customers and staff when mobile access, notifications, camera, location or offline workflows matter.", image: siteImages.webApp },
         { title: "E-commerce Experiences", description: "Product catalogues, checkout journeys, order management and integrations shaped around how your customers actually buy.", href: "/contact", image: siteImages.pharmacyCounter },
         { title: "Dashboards & Admin Panels", description: "Clear operational views for owners and managers: exceptions, next actions, sales, bookings, stock and team performance.", href: "/services/custom-software", image: siteImages.dashboard },
-        { title: "APIs & Integrations", description: "Connect payments, WhatsApp, calendars, accounting, inventory, CRM and legacy databases through reliable, documented APIs.", href: "/services#automation", image: siteImages.apis },
+        { title: "APIs & Integrations", description: "Connect payments, WhatsApp, calendars, accounting, inventory, CRM and legacy databases through reliable, documented APIs.", href: "/services/automation", image: siteImages.apis },
       ]} />
     </div></section>
     <section className="border-b border-rule bg-surface"><div className={`${container} grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:py-24`}>

@@ -39,7 +39,7 @@ export const serviceLinks = [
   { label: "Legacy Modernization", href: "/services/legacy-modernization", description: "Desktop and aging systems rebuilt for the web" },
   { label: "Web & App Development", href: "/services/web-app-development", description: "Websites, web apps, mobile apps and e-commerce" },
   { label: "Custom Software", href: "/services/custom-software", description: "Management systems, dashboards and APIs" },
-  { label: "Automation & Integrations", href: "/services#automation", description: "Connect tools and remove repetitive work" },
+  { label: "Automation & Integrations", href: "/services/automation", description: "Connect tools and remove repetitive work" },
 ] as const;
 
 export const navLinks = [

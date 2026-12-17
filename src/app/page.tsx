@@ -21,7 +21,7 @@ const services = [
   { title: "Legacy Modernization", description: "Rebuild Access, FoxPro, Visual Basic and aging desktop systems as secure web applications without losing the business rules inside them.", href: "/services/legacy-modernization" },
   { title: "Custom Software", description: "Dashboards, portals, inventory, billing, booking and operations systems designed around how your team actually works.", href: "/services/custom-software" },
   { title: "Web & App Development", description: "Business websites, web applications, cross-platform mobile apps, e-commerce experiences and APIs that convert visitors and simplify operations.", href: "/services/web-app-development", image: siteImages.webApp },
-  { title: "Automation & Integrations", description: "Remove repetitive copying between WhatsApp, email, spreadsheets, accounting tools and internal systems.", href: "/services#automation" },
+  { title: "Automation & Integrations", description: "Remove repetitive copying between WhatsApp, email, spreadsheets, accounting tools and internal systems.", href: "/services/automation" },
   { title: "Database Migration", description: "Clean, map and move legacy data with checks at every stage, so reports and history remain trustworthy.", href: "/services/legacy-modernization#data" },
   { title: "Product Engineering", description: "Turn a focused idea into a usable product through small, tested releases instead of one risky big launch.", href: "/services/custom-software#process" },
 ] as const;
