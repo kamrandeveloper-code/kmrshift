@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { JsonLd } from "@/components/json-ld";
 import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, Faq, FeatureList, PageHero, Process, SectionHeading } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
@@ -19,12 +18,7 @@ export default function LegacyPage() {
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
     ]} />
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Legacy Modernization", href: "/services/legacy-modernization" }]} />
-    <PageHero eyebrow="Service · Legacy modernization" title={<>Your legacy system. <span className="text-brand">Ready for what’s next.</span></>} description="We rebuild outdated desktop software as fast, secure web applications while preserving the rules, data and workflows your team depends on." primaryLabel="Discuss Your System" secondaryHref="/blog/legacy-software-modernization-guide" secondaryLabel="Read the Guide">
-      <figure className="overflow-hidden rounded-xs border border-obsidian/20 bg-surface shadow-frame-raised">
-        <figcaption className="flex h-8 items-center gap-2 border-b border-rule px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted"><span className="size-1.5 bg-brand" />Modern web system</figcaption>
-        <Image src={siteImages.modernApp.src} width={siteImages.modernApp.width} height={siteImages.modernApp.height} alt="Modern web application interface after legacy software modernization" sizes="(min-width: 1024px) 500px, 92vw" quality={90} className="h-auto w-full" />
-      </figure>
-    </PageHero>
+    <PageHero eyebrow="Service · Legacy modernization" title={<>Your legacy system. <span className="text-brand">Ready for what’s next.</span></>} description="We rebuild outdated desktop software as fast, secure web applications while preserving the rules, data and workflows your team depends on." primaryLabel="Discuss Your System" secondaryHref="/blog/legacy-software-modernization-guide" secondaryLabel="Read the Guide" image={siteImages.legacy} imageLabel="Preserve rules, remove limits" imageChips={["Audit first", "Data migration", "Parallel build"]} />
     <section className="border-b border-rule"><div className={`${container} py-16 sm:py-20 lg:py-24`}>
       <SectionHeading eyebrow="The Shift Protocol" title="Modernization without a risky big bang" />
       <Process steps={[

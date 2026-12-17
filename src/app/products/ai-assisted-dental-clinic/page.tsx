@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
-import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, Faq, FeatureList, PageHero, Process, SectionHeading } from "@/components/sections";
+import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, Faq, FeatureList, PageHero, Process, SectionHeading, VisualCard } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
-import { siteUrl } from "@/lib/site";
+import { siteImages, siteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "AI Reception Assistant for Dental Clinics",
@@ -33,6 +33,9 @@ export default function DentalProductPage() {
       primaryLabel="Book a Dental Demo"
       secondaryHref="/blog/why-dental-clinics-miss-bookings-after-hours"
       secondaryLabel="Read the Guide"
+      image={siteImages.dentalReception}
+      imageLabel="Reception stays in control"
+      imageChips={["Website chat", "WhatsApp", "After hours"]}
     >
       <AnswerBox question="What does AI Assisted Dental Clinic do?" answer="It gives patients a fast first response on your website and WhatsApp, collects structured booking details, and places every request in a reception dashboard for your team to confirm, reschedule or follow up." />
     </PageHero>
@@ -86,6 +89,10 @@ export default function DentalProductPage() {
       </div>
     </div></section>
 
+    <section className="border-b border-rule bg-surface"><div className={`${container} grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:py-24`}>
+      <div className="lg:col-span-7"><VisualCard image={siteImages.dentalTeam} label="Team and patient, connected" chips={["Booking requests", "Reminders", "Waitlist"]} /></div>
+      <div className="lg:col-span-5"><SectionHeading eyebrow="In practice" title="Built for the whole reception journey" description="Patients get a fast first response, reception gets structured requests, and the clinical team sees fewer avoidable gaps and follow-up tasks." /></div>
+    </div></section>
     <Faq items={faqs} heading="Dental AI assistant questions" />
     <CtaBand title="See the assistant with your clinic journey." description="Book a focused demo. We will walk through website chat, WhatsApp capture, the reception dashboard and the handover rules your team controls." />
   </>;

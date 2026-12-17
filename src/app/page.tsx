@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/button-link";
 import { JsonLd } from "@/components/json-ld";
-import { AnswerBox, CardGrid, container, CtaBand, Eyebrow, Faq, Process, SectionHeading } from "@/components/sections";
+import { AnswerBox, CapabilityMarquee, CardGrid, container, CtaBand, Eyebrow, Faq, Process, SectionHeading, VisualCard } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
 import { siteImages, siteUrl } from "@/lib/site";
 
@@ -12,15 +12,15 @@ export const metadata = pageMetadata({
 });
 
 const products = [
-  { meta: "Product 01", title: "AI Assisted Dental Clinic", description: "An AI reception assistant for dental clinics that answers website and WhatsApp enquiries, captures booking requests, supports reminders and helps fill cancelled slots while your team stays in control.", href: "/products/ai-assisted-dental-clinic" },
-  { meta: "Product 02", title: "Pharmacy Software", description: "Offline-first pharmacy management and POS software for billing, inventory, expiry control, reporting and synchronization when connectivity returns.", href: "/products/pharmacy-software" },
+  { meta: "Product 01", title: "AI Assisted Dental Clinic", description: "An AI reception assistant for dental clinics that answers website and WhatsApp enquiries, captures booking requests, supports reminders and helps fill cancelled slots while your team stays in control.", href: "/products/ai-assisted-dental-clinic", image: siteImages.dentalReception },
+  { meta: "Product 02", title: "Pharmacy Software", description: "Offline-first pharmacy management and POS software for billing, inventory, expiry control, reporting and synchronization when connectivity returns.", href: "/products/pharmacy-software", image: siteImages.pharmacyCounter },
   { meta: "Built around you", title: "Custom Systems", description: "When off-the-shelf software does not fit, we design management systems around your real workflow, roles, reports and integrations.", href: "/services/custom-software" },
 ] as const;
 
 const services = [
   { title: "Legacy Modernization", description: "Rebuild Access, FoxPro, Visual Basic and aging desktop systems as secure web applications without losing the business rules inside them.", href: "/services/legacy-modernization" },
   { title: "Custom Software", description: "Dashboards, portals, inventory, billing, booking and operations systems designed around how your team actually works.", href: "/services/custom-software" },
-  { title: "Web Applications & APIs", description: "Fast, maintainable web products and APIs that connect customers, staff, databases and third-party tools.", href: "/services#web-applications" },
+  { title: "Web & App Development", description: "Business websites, web applications, cross-platform mobile apps, e-commerce experiences and APIs that convert visitors and simplify operations.", href: "/services/web-app-development", image: siteImages.webApp },
   { title: "Automation & Integrations", description: "Remove repetitive copying between WhatsApp, email, spreadsheets, accounting tools and internal systems.", href: "/services#automation" },
   { title: "Database Migration", description: "Clean, map and move legacy data with checks at every stage, so reports and history remain trustworthy.", href: "/services/legacy-modernization#data" },
   { title: "Product Engineering", description: "Turn a focused idea into a usable product through small, tested releases instead of one risky big launch.", href: "/services/custom-software#process" },
@@ -49,8 +49,9 @@ export default function Home() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />
       <section className="relative isolate overflow-x-clip border-b border-rule" aria-labelledby="hero-heading">
         <div aria-hidden="true" className="grid-dots absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_80%_70%_at_78%_45%,black,transparent)]" />
+        <div aria-hidden="true" className="animate-glow absolute -right-32 top-8 -z-10 size-[28rem] rounded-full bg-brand/25 blur-3xl" />
         <div className={`${container} grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:py-24`}>
-          <div className="lg:col-span-6">
+          <div className="hero-stagger lg:col-span-6">
             <Eyebrow>Products · Services · Automation</Eyebrow>
             <h1 id="hero-heading" className="mt-5 max-w-[15ch] text-balance font-display text-[clamp(2.5rem,1.7rem+3.4vw,4.2rem)] font-bold leading-[1.01] tracking-[-0.03em] text-obsidian">
               Practical software. <span className="text-brand">Less manual work.</span>
@@ -63,21 +64,21 @@ export default function Home() {
               <ButtonLink href="/products/ai-assisted-dental-clinic" variant="secondary">Explore Dental AI</ButtonLink>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-obsidian/70">
-              <li>Direct communication</li><li>Static, fast website</li><li>Human control built in</li>
+              <li className="flex items-center gap-2"><span className="pulse-dot size-2 rounded-full bg-brand" />Direct communication</li><li>Fast static pages</li><li>Human control built in</li>
             </ul>
           </div>
-          <div className="relative lg:col-span-6" aria-label="Legacy software transformed into a modern web application">
-            <figure className="w-[72%] overflow-hidden rounded-xs border border-rule bg-surface">
-              <figcaption className="flex h-8 items-center gap-2 border-b border-rule-inverse bg-obsidian px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-paper/65"><span className="size-1.5 bg-paper/40" />01 Legacy desktop</figcaption>
-              <Image src={siteImages.legacyApp.src} width={siteImages.legacyApp.width} height={siteImages.legacyApp.height} alt="Legacy desktop software interface before modernization" sizes="(min-width: 1024px) 430px, 72vw" className="h-auto w-full" />
-            </figure>
-            <figure className="relative z-10 ml-auto -mt-[12%] w-[84%] overflow-hidden rounded-xs border border-obsidian/20 bg-surface shadow-frame-raised">
-              <figcaption className="flex h-8 items-center gap-2 border-b border-rule px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted"><span className="size-1.5 bg-brand" />02 Modern web system</figcaption>
-              <Image src={siteImages.modernApp.src} width={siteImages.modernApp.width} height={siteImages.modernApp.height} alt="Modern web application interface after modernization" sizes="(min-width: 1024px) 520px, 84vw" quality={90} loading="eager" fetchPriority="high" className="h-auto w-full" />
-            </figure>
+          <div className="relative lg:col-span-6" aria-label="KMR Shift software team and product workflows">
+            <div aria-hidden="true" className="absolute -inset-3 rotate-2 rounded-md border border-brand/35" />
+            <VisualCard image={siteImages.heroTeam} label="Built around real workflows" chips={["Dental AI", "Pharmacy POS", "Custom systems"]} priority />
+            <div className="animate-float absolute -bottom-8 left-4 hidden w-64 overflow-hidden rounded-md border border-rule bg-surface shadow-frame-raised sm:block lg:-left-10">
+              <Image src={siteImages.dentalReception.src} width={siteImages.dentalReception.width} height={siteImages.dentalReception.height} alt={siteImages.dentalReception.alt} sizes="256px" className="aspect-[16/9] h-auto w-full object-cover" />
+              <p className="flex items-center justify-between px-4 py-3 text-sm font-semibold text-obsidian">Patient enquiry captured <span className="text-brand">●</span></p>
+            </div>
+            <div className="animate-float-soft absolute -top-5 right-4 rounded-full border border-rule bg-surface/95 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-obsidian shadow-frame-raised backdrop-blur">Less manual work</div>
           </div>
         </div>
       </section>
+      <CapabilityMarquee items={["AI dental reception", "WhatsApp enquiries", "Pharmacy POS", "Offline billing", "Legacy modernization", "Custom dashboards", "APIs and automation", "Human approval"]} />
 
       <section className="border-b border-rule" aria-labelledby="products-heading">
         <div className={`${container} py-16 sm:py-20 lg:py-24`}>
@@ -92,6 +93,10 @@ export default function Home() {
             <Eyebrow>Services</Eyebrow>
             <h2 id="services-heading" className="mt-4 font-display text-[clamp(1.9rem,1.45rem+1.8vw,2.9rem)] font-medium leading-[1.12] tracking-[-0.02em]">Engineering for systems your business depends on</h2>
             <p className="mt-5 leading-relaxed text-paper/65 sm:text-lg">We begin with the workflow, not a feature list. Then we build, improve or connect the software needed to make that workflow simpler.</p>
+          </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <VisualCard image={siteImages.legacy} label="Legacy systems, modernized" chips={["Data preserved", "Staged launch"]} />
+            <VisualCard image={siteImages.dashboard} label="Dashboards owners can use" chips={["Live exceptions", "Clear next actions"]} />
           </div>
           <CardGrid items={services} dark />
         </div>
@@ -111,6 +116,10 @@ export default function Home() {
       <section className="border-b border-rule">
         <div className={`${container} py-16 sm:py-20 lg:py-24`}>
           <SectionHeading eyebrow="Process" title="A controlled path from problem to working software" description="Small, visible releases. No mystery build and no forced big-bang launch." />
+          <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5"><VisualCard image={siteImages.workspace} label="Prototype, build, improve" chips={["Small releases", "Direct feedback"]} /></div>
+            <div className="lg:col-span-7"><p data-reveal className="max-w-2xl text-lg leading-relaxed text-muted">You see working screens early, test the workflow with your team and approve each slice before the next one begins.</p></div>
+          </div>
           <Process steps={[
             { title: "Understand", description: "Map users, workflow, data, constraints and the outcome that matters." },
             { title: "Prototype", description: "Show the key screens and flow early so decisions are based on something real." },
@@ -122,7 +131,7 @@ export default function Home() {
 
       <section className="border-b border-rule bg-surface">
         <div className={`${container} grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:py-24`}>
-          <div className="lg:col-span-5"><SectionHeading eyebrow="Why KMR Shift" title="Engineering clarity, not sales theatre" /></div>
+          <div className="lg:col-span-5"><SectionHeading eyebrow="Why KMR Shift" title="Engineering clarity, not sales theatre" /><div className="mt-8"><VisualCard image={siteImages.pharmacyShelves} label="Real operations first" chips={["Stock", "Bookings", "Reports"]} /></div></div>
           <div className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:col-span-7">
             {[
               ["Honest scope", "We explain what is included, what is not, and where a simpler option may be better."],
@@ -130,7 +139,7 @@ export default function Home() {
               ["Maintainable code", "Clear architecture, typed interfaces and documentation make future changes safer."],
               ["Direct access", "You communicate with the builder, see progress and give feedback on working screens."],
             ].map(([title, description]) => (
-              <article key={title} className="bg-paper p-6 sm:p-8"><h3 className="font-display text-xl font-medium text-obsidian">{title}</h3><p className="mt-3 leading-relaxed text-muted">{description}</p></article>
+              <article key={title} data-reveal className="card-lift bg-paper p-6 sm:p-8"><h3 className="font-display text-xl font-medium text-obsidian">{title}</h3><p className="mt-3 leading-relaxed text-muted">{description}</p></article>
             ))}
           </div>
         </div>

@@ -1,7 +1,7 @@
 export type BlogSection = { heading: string; paragraphs: string[]; list?: string[] };
 export type BlogPost = {
   slug: string; title: string; description: string; category: string;
-  date: string; readingTime: string; intro: string; sections: BlogSection[];
+  date: string; readingTime: string; image: string; imageAlt: string; intro: string; sections: BlogSection[];
   faqs: { question: string; answer: string }[]; related: { label: string; href: string }[];
 };
 
@@ -10,7 +10,7 @@ export const blogPosts: BlogPost[] = [
     slug: "why-dental-clinics-miss-bookings-after-hours",
     title: "Why Dental Clinics Miss Bookings After Hours",
     description: "Patients search and message outside reception hours. Learn how website chat, WhatsApp capture, booking requests and follow-up reduce missed dental enquiries.",
-    category: "Dental growth", date: "2026-12-17", readingTime: "5 min read",
+    category: "Dental growth", date: "2026-12-17", readingTime: "5 min read", image: "/images/blog-dental-bookings.webp", imageAlt: "Modern dental treatment room ready for patients",
     intro: "A patient with tooth pain, a broken filling or a cosmetic question rarely waits for office hours to start looking. They search, compare clinics and send a message when the problem is on their mind. If the only route is a phone number and a contact form, the clinic may not see the enquiry until the next working day — by which time another practice may already have replied.",
     sections: [
       { heading: "The enquiry happens before the appointment decision", paragraphs: ["Most new patients do not begin by committing to treatment. They ask whether the clinic is accepting patients, what a consultation involves, whether a time is available and how quickly they can be seen. A fast, helpful first response keeps the conversation alive.", "After-hours capture does not need to promise an appointment. It needs to acknowledge the patient, collect the right details and make the next step clear."], list: ["Name and mobile number", "Treatment or concern", "Preferred days and times", "New or existing patient", "Anything reception should know before calling back"] },
@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
     slug: "new-dental-clinic-launch-checklist-ireland",
     title: "New Dental Clinic Launch Checklist for Ireland",
     description: "A practical pre-opening checklist for new dental clinics in Ireland: website, WhatsApp, booking requests, reminders, reviews, data security and reception workflow.",
-    category: "Clinic launch", date: "2026-12-17", readingTime: "6 min read",
+    category: "Clinic launch", date: "2026-12-17", readingTime: "6 min read", image: "/images/blog-new-clinic.webp", imageAlt: "Bright new dental clinic treatment room",
     intro: "Opening a dental clinic is not only chairs, equipment and fit-out. Before the first patient arrives, the clinic needs a reliable way to be found, answer enquiries, capture booking requests and follow up. Setting that system up early is easier than rebuilding habits after launch.",
     sections: [
       { heading: "Make the clinic easy to find and understand", paragraphs: ["Your website should clearly state location, opening status, treatments, team, opening hours, parking or transport notes and how to request an appointment. A Google Business Profile and consistent contact details help local patients verify the clinic."], list: ["One primary phone number and email", "Clear opening date or coming-soon status", "Treatment pages written in patient language", "Team profiles and credentials", "Accessibility and parking information"] },
@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
     slug: "legacy-software-modernization-guide",
     title: "Legacy Software Modernization: A Practical Guide",
     description: "How to modernize Access, FoxPro, Visual Basic and aging desktop software with audit, data migration, parallel build and controlled cutover.",
-    category: "Modernization", date: "2026-12-17", readingTime: "6 min read",
+    category: "Modernization", date: "2026-12-17", readingTime: "6 min read", image: "/images/blog-legacy-modernization.webp", imageAlt: "Old desktop computer on a clean desk",
     intro: "Legacy software survives because it contains years of business rules. The goal of modernization is not to throw that knowledge away. It is to move the workflow onto secure, maintainable technology while protecting data, reports and daily operations.",
     sections: [
       { heading: "Start with an audit, not a rewrite", paragraphs: ["Map users, screens, tables, stored procedures, reports, integrations and manual workarounds. Identify which rules are critical, which are obsolete and where data quality is weak.", "The audit should produce a migration sequence and a first usable slice, not just a technology recommendation."] },

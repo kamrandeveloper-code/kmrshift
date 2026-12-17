@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
 import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, Faq, FeatureList, PageHero, Process, SectionHeading } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
+import { siteImages } from "@/lib/site";
 import { siteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({ title: "Custom Software & Management Systems", description: "Custom management systems, dashboards, portals, web applications and APIs designed around your workflow, roles, reports and integrations.", path: "/services/custom-software" });
@@ -17,7 +18,7 @@ export default function CustomSoftwarePage() {
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
     ]} />
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Custom Software", href: "/services/custom-software" }]} />
-    <PageHero eyebrow="Service · Custom software" title={<>Software shaped around <span className="text-brand">how you work.</span></>} description="Management systems, dashboards, portals and APIs designed around your roles, approvals, data and reports — not forced into a generic template." primaryLabel="Discuss Your System" />
+    <PageHero eyebrow="Service · Custom software" title={<>Software shaped around <span className="text-brand">how you work.</span></>} description="Management systems, dashboards, portals and APIs designed around your roles, approvals, data and reports — not forced into a generic template." primaryLabel="Discuss Your System" image={siteImages.dashboard} imageLabel="Dashboards with next actions" imageChips={["Roles", "Reports", "Approvals"]} />
     <section className="border-b border-rule"><div className={`${container} py-16 sm:py-20 lg:py-24`}>
       <SectionHeading eyebrow="What we build" title="Systems for operations, customers and owners" />
       <CardGrid items={[

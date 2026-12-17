@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
 import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, Faq, PageHero, Process, SectionHeading } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
+import { siteImages } from "@/lib/site";
 import { siteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({ title: "Software Development Services", description: "Legacy modernization, custom software, management systems, web applications, APIs, automation and integrations by KMR Shift.", path: "/services" });
@@ -14,13 +15,13 @@ export default function ServicesPage() {
   return <>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: "Software Development Services", provider: { "@id": `${siteUrl}/#organization` }, url: `${siteUrl}/services`, serviceType: ["Legacy modernization", "Custom software development", "Web application development", "API development", "Automation and integrations"] }} />
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]} />
-    <PageHero eyebrow="Services" title={<>Build, modernize and connect <span className="text-brand">the systems behind your business.</span></>} description="KMR Shift starts with everyday operational problems — manual work, scattered spreadsheets, aging desktop software and disconnected tools — then builds the smallest reliable system that solves them." primaryLabel="Discuss Your Project" />
+    <PageHero eyebrow="Services" title={<>Build, modernize and connect <span className="text-brand">the systems behind your business.</span></>} description="KMR Shift starts with everyday operational problems — manual work, scattered spreadsheets, aging desktop software and disconnected tools — then builds the smallest reliable system that solves them." primaryLabel="Discuss Your Project" image={siteImages.heroTeam} imageLabel="Engineering around your workflow" imageChips={["Modernize", "Build", "Connect"]} />
     <section className="border-b border-rule"><div className={`${container} py-16 sm:py-20 lg:py-24`}>
       <SectionHeading eyebrow="Service inventory" title="Choose the right starting point" />
       <CardGrid items={[
-        { title: "Legacy Modernization", description: "Rebuild desktop and aging systems as secure web applications while preserving business logic and data history.", href: "/services/legacy-modernization" },
-        { title: "Custom Software", description: "Management systems, dashboards, portals and internal tools shaped around your exact workflow.", href: "/services/custom-software" },
-        { title: "Web Applications", description: "Fast customer and staff-facing web products with clear UX, permissions, reporting and maintainable code.", href: "#web-applications" },
+        { title: "Legacy Modernization", description: "Rebuild desktop and aging systems as secure web applications while preserving business logic and data history.", href: "/services/legacy-modernization", image: siteImages.legacy },
+        { title: "Custom Software", description: "Management systems, dashboards, portals and internal tools shaped around your exact workflow.", href: "/services/custom-software", image: siteImages.dashboard },
+        { title: "Web & App Development", description: "Business websites, web applications, cross-platform mobile apps, e-commerce, dashboards and APIs with SEO, AEO and GEO structure.", href: "/services/web-app-development", image: siteImages.webApp },
         { title: "APIs & Integrations", description: "Connect accounting, messaging, payment, calendar, inventory and internal systems through reliable APIs.", href: "#automation" },
         { title: "Automation", description: "Automate reminders, approvals, data movement and status updates while keeping human review where it matters.", href: "#automation" },
         { title: "Database Migration", description: "Clean and move legacy data with mapping, validation and reconciliation before cutover.", href: "/services/legacy-modernization#data" },

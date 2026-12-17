@@ -39,7 +39,7 @@ export function SiteFooter() {
               <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-paper/45">{column.title}</p>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link.href}><Link href={link.href} className="text-paper/75 transition-colors hover:text-paper">{link.label}</Link></li>
+                  <li key={link.href}><Link href={link.href} className="inline-block text-paper/75 transition duration-300 hover:translate-x-1 hover:text-brand">{link.label}</Link></li>
                 ))}
               </ul>
             </nav>

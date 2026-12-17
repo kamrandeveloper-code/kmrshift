@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes: [string, number][] = [
     ["/", 1], ["/products/ai-assisted-dental-clinic", 0.95], ["/book-demo", 0.9],
     ["/products", 0.85], ["/products/pharmacy-software", 0.85], ["/services", 0.85],
-    ["/services/legacy-modernization", 0.85], ["/services/custom-software", 0.85],
+    ["/services/legacy-modernization", 0.85], ["/services/custom-software", 0.85], ["/services/web-app-development", 0.9],
     ["/contact", 0.8], ["/about", 0.7], ["/blog", 0.7],
     ["/data-security", 0.55], ["/privacy", 0.45],
   ];

@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
-import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, Faq, FeatureList, PageHero, Process, SectionHeading } from "@/components/sections";
+import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, Faq, FeatureList, PageHero, Process, SectionHeading, VisualCard } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
+import { siteImages } from "@/lib/site";
 import { siteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({ title: "Pharmacy Management & POS Software", description: "Offline-first pharmacy management and POS software for billing, inventory, batch and expiry control, purchasing, reporting and synchronization.", path: "/products/pharmacy-software" });
@@ -19,7 +20,7 @@ export default function PharmacyPage() {
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
     ]} />
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Pharmacy Software", href: "/products/pharmacy-software" }]} />
-    <PageHero eyebrow="Product · Pharmacies" title={<>Pharmacy operations that keep working <span className="text-brand">offline.</span></>} description="A complete pharmacy management and POS system for billing, inventory, purchasing, expiry control and reporting — designed for independent pharmacies, medical stores and chains in Pakistan." primaryLabel="Book a Pharmacy Demo">
+    <PageHero eyebrow="Product · Pharmacies" title={<>Pharmacy operations that keep working <span className="text-brand">offline.</span></>} description="A complete pharmacy management and POS system for billing, inventory, purchasing, expiry control and reporting — designed for independent pharmacies, medical stores and chains in Pakistan." primaryLabel="Book a Pharmacy Demo" image={siteImages.pharmacyCounter} imageLabel="Counter to stock room" imageChips={["Offline POS", "Inventory", "Expiry control"]}>
       <AnswerBox question="What is offline-first pharmacy software?" answer="Core counter work such as billing and stock lookup continues during internet outages. Transactions and stock movements synchronize with the online system when connectivity returns." />
     </PageHero>
     <section className="border-b border-rule"><div className={`${container} py-16 sm:py-20 lg:py-24`}>
@@ -45,6 +46,10 @@ export default function PharmacyPage() {
         { title: "Reorder", description: "Low-stock and expiry signals help purchasing happen before shelves empty." },
         { title: "Review", description: "Owners see branch performance and exceptions in current reports." },
       ]} />
+    </div></section>
+    <section className="border-b border-rule bg-surface"><div className={`${container} grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:py-24`}>
+      <div className="lg:col-span-7"><VisualCard image={siteImages.pharmacyShelves} label="Stock visible, expiry controlled" chips={["Batch tracking", "Purchasing", "Reports"]} /></div>
+      <div className="lg:col-span-5"><SectionHeading eyebrow="In practice" title="From shelf to counter to owner report" description="Inventory, purchasing, billing and expiry workflows stay connected, so staff spend less time searching and owners see exceptions earlier." /></div>
     </div></section>
     <Faq items={faqs} heading="Pharmacy software questions" />
     <CtaBand title="See pharmacy workflows without the spreadsheet chase." description="Book a demo around billing, inventory, expiry control, offline operation and the reports your owners need." />

@@ -1,12 +1,13 @@
 import { AnswerBox, Breadcrumbs, CardGrid, container, CtaBand, PageHero, SectionHeading } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
+import { siteImages } from "@/lib/site";
 
 export const metadata = pageMetadata({ title: "About KMR Shift", description: "KMR Shift builds practical software products and custom systems, including AI Assisted Dental Clinic, pharmacy software, legacy modernization and automation.", path: "/about" });
 
 export default function AboutPage() {
   return <>
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About", href: "/about" }]} />
-    <PageHero eyebrow="About KMR Shift" title={<>Engineering first. <span className="text-brand">Business problem always.</span></>} description="KMR Shift helps clinics, pharmacies and growing businesses replace manual work, disconnected tools and aging software with focused products and custom systems." primaryLabel="Book a Demo" secondaryHref="/services" secondaryLabel="Explore Services">
+    <PageHero eyebrow="About KMR Shift" title={<>Engineering first. <span className="text-brand">Business problem always.</span></>} description="KMR Shift helps clinics, pharmacies and growing businesses replace manual work, disconnected tools and aging software with focused products and custom systems." primaryLabel="Book a Demo" secondaryHref="/services" secondaryLabel="Explore Services" image={siteImages.workspace} imageLabel="Direct, practical engineering" imageChips={["Honest scope", "Small releases"]}>
       <AnswerBox question="What is KMR Shift?" answer="KMR Shift is a software company building sector products and custom systems: AI Assisted Dental Clinic, pharmacy management and POS software, legacy modernization, web applications, APIs and automation." />
     </PageHero>
     <section className="border-b border-rule"><div className={`${container} grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:py-24`}>
