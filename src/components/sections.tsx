@@ -120,10 +120,10 @@ export function CardGrid({ items, dark = false }: { items: readonly CardItem[]; 
             <p className={`font-mono text-xs uppercase tracking-[0.1em] ${dark ? "text-brand" : "text-[#b92b05]"}`}>{item.meta ?? String(index + 1).padStart(2, "0")}</p>
             <h3 className={`mt-5 font-display text-xl font-medium tracking-[-0.01em] ${dark ? "text-paper" : "text-obsidian"}`}>{item.title}</h3>
             <p className={`mt-3 leading-relaxed ${dark ? "text-paper/65" : "text-muted"}`}>{item.description}</p>
-            {item.href ? <p className={`mt-6 text-sm font-semibold ${dark ? "text-brand" : "text-[#b92b05]"}`}>Learn more <span aria-hidden="true" className="card-arrow inline-block">→</span></p> : null}
+            {item.href ? <p className={`mt-auto pt-6 text-sm font-semibold ${dark ? "text-brand" : "text-[#b92b05]"}`}>Learn more <span aria-hidden="true" className="card-arrow inline-block">→</span></p> : null}
           </>
         );
-        const classes = `card-lift block p-6 sm:p-8 ${dark ? "bg-obsidian hover:bg-paper/[0.05]" : "bg-surface hover:bg-paper"}`;
+        const classes = `card-lift flex h-full flex-col p-6 focus-visible:z-10 sm:p-8 ${dark ? "bg-obsidian hover:bg-paper/[0.05]" : "bg-surface hover:bg-paper"}`;
         return item.href ? (
           <Link key={item.title} href={item.href} data-reveal style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties} className={classes}>{content}</Link>
         ) : (
@@ -184,7 +184,7 @@ export function Faq({ items, heading = "Frequently asked questions" }: { items: 
         <div className="divide-y divide-rule border-y border-rule lg:col-span-8">
           {items.map((item) => (
             <details key={item.question} data-reveal className="group bg-transparent transition-colors hover:bg-surface/70">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-medium text-obsidian marker:hidden [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-medium text-obsidian marker:hidden [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <span aria-hidden="true" className="text-brand transition-transform group-open:rotate-45">+</span>
               </summary>
@@ -231,7 +231,7 @@ export function Breadcrumbs({ items }: { items: readonly { label: string; href: 
             {index === items.length - 1 ? (
               <span aria-current="page" className="text-obsidian">{item.label}</span>
             ) : (
-              <Link href={item.href} className="hover:text-[#b92b05]">{item.label}</Link>
+              <Link href={item.href} className="inline-flex min-h-8 items-center hover:text-[#b92b05]">{item.label}</Link>
             )}
           </li>
         ))}

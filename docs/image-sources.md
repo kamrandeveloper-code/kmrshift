@@ -16,6 +16,9 @@ Downloaded on 2026-12-17 from Pexels and stored locally in `public/images/`; the
 | `public/images/blog-dental-bookings.webp` | 6809642 | https://www.pexels.com/photo/6809642/ |
 | `public/images/blog-new-clinic.webp` | 4269361 | https://www.pexels.com/photo/4269361/ |
 | `public/images/blog-legacy-modernization.webp` | 5185166 | https://www.pexels.com/photo/white-computer-and-blank-screen-monitor-5185166/ |
+| `public/images/apis-integrations.webp` | 442151 | https://www.pexels.com/photo/442151/ |
+| `public/images/automation-workflow.webp` | 4623462 | https://www.pexels.com/photo/4623462/ |
+| `public/images/database-migration.webp` | 4508751 | https://www.pexels.com/photo/4508751/ |
 | `public/images/og-kmrshift.jpg` | Composite | KMR Shift logo plus Pexels photo 7988116 background |
 
 Rejected during selection: dental reception photos with a visible third-party clinic logo, historical pharmacy scenes, and images with watermarks or unsuitable location cues.

@@ -29,9 +29,9 @@ export function SiteFooter() {
               Practical software products and custom systems for clinics, pharmacies and growing businesses.
             </p>
             <ul className="mt-6 space-y-2.5">
-              <li><a href={`mailto:${contactEmail}`} className="text-paper/80 transition-colors hover:text-brand">{contactEmail}</a></li>
-              <li><a href={contactPhone.tel} className="text-paper/80 transition-colors hover:text-brand">{contactPhone.display}</a></li>
-              <li><a href={contactPhone.whatsapp} target="_blank" rel="noopener noreferrer" className="text-paper/80 transition-colors hover:text-brand">WhatsApp <span className="sr-only">(opens WhatsApp)</span></a></li>
+              <li><a href={`mailto:${contactEmail}`} className="inline-flex min-h-10 items-center text-paper/80 transition-colors hover:text-brand">{contactEmail}</a></li>
+              <li><a href={contactPhone.tel} className="inline-flex min-h-10 items-center text-paper/80 transition-colors hover:text-brand">{contactPhone.display}</a></li>
+              <li><a href={contactPhone.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-paper/80 transition-colors hover:text-brand">WhatsApp <span className="sr-only">(opens WhatsApp)</span></a></li>
             </ul>
           </div>
           {columns.map((column) => (
@@ -39,7 +39,7 @@ export function SiteFooter() {
               <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-paper/45">{column.title}</p>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link.href}><Link href={link.href} className="inline-block text-paper/75 transition duration-300 hover:translate-x-1 hover:text-brand">{link.label}</Link></li>
+                  <li key={link.href}><Link href={link.href} className="inline-flex min-h-10 items-center text-paper/75 transition duration-300 hover:translate-x-1 hover:text-brand">{link.label}</Link></li>
                 ))}
               </ul>
             </nav>
@@ -47,7 +47,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col gap-3 border-t border-rule-inverse py-6 font-mono text-[11px] uppercase tracking-[0.08em] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} KMR Shift. All rights reserved.</p>
-          <p className="flex items-center gap-2"><span aria-hidden="true" className="size-1.5 bg-brand" />Products · Services · Automation</p>
+          <p className="flex items-center gap-4"><span className="flex items-center gap-2"><span aria-hidden="true" className="size-1.5 bg-brand" />Products · Services · Automation</span><a href="#main" className="inline-flex min-h-10 items-center text-paper/70 transition-colors hover:text-brand">Back to top ↑</a></p>
         </div>
       </div>
     </footer>

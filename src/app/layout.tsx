@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteHeader } from "@/components/site-header";
+import { StickyCta } from "@/components/sticky-cta";
 import { contactEmail, contactPhone, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -50,6 +51,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="main" className="flex-1">{children}</main>
         <SiteFooter />
+        <div aria-hidden="true" className="h-20 lg:hidden" />
+        <StickyCta />
       </body>
     </html>
   );

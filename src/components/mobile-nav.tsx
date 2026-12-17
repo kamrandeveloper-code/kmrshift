@@ -1,17 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/button-link";
 import { productLinks, serviceLinks } from "@/lib/site";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return () => { document.body.style.overflow = ""; };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setOpen(false); buttonRef.current?.focus(); }
     };
@@ -20,7 +24,7 @@ export function MobileNav() {
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    return () => { document.removeEventListener("keydown", onKeyDown); document.removeEventListener("pointerdown", onPointerDown); };
+    return () => { document.body.style.overflow = ""; document.removeEventListener("keydown", onKeyDown); document.removeEventListener("pointerdown", onPointerDown); };
   }, [open]);
 
   const close = () => setOpen(false);
@@ -29,7 +33,7 @@ export function MobileNav() {
       <Link href={href} onClick={close} className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#b92b05]">{label}</Link>
       <ul className="mt-2">
         {items.map((item) => (
-          <li key={item.href}><Link href={item.href} onClick={close} className="flex min-h-11 items-center text-base font-medium text-obsidian">{item.label}</Link></li>
+          <li key={item.href}><Link href={item.href} onClick={close} aria-current={isActive(item.href) ? "page" : undefined} className={`flex min-h-12 items-center justify-between text-base font-medium ${isActive(item.href) ? "text-[#b92b05]" : "text-obsidian"}`}>{item.label}{isActive(item.href) ? <span aria-hidden="true" className="size-2 bg-brand" /> : null}</Link></li>
         ))}
       </ul>
     </li>
@@ -49,7 +53,7 @@ export function MobileNav() {
             {group("Products", "/products", productLinks)}
             {group("Services", "/services", serviceLinks)}
             {[{ label: "Blog", href: "/blog" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }].map((link) => (
-              <li key={link.href}><Link href={link.href} onClick={close} className="flex min-h-13 items-center text-base font-medium text-obsidian">{link.label}</Link></li>
+              <li key={link.href}><Link href={link.href} onClick={close} aria-current={isActive(link.href) ? "page" : undefined} className={`flex min-h-13 items-center justify-between text-base font-medium ${isActive(link.href) ? "text-[#b92b05]" : "text-obsidian"}`}>{link.label}{isActive(link.href) ? <span aria-hidden="true" className="size-2 bg-brand" /> : null}</Link></li>
             ))}
           </ul>
           <ButtonLink href="/book-demo" onClick={close} className="mt-4 w-full">Book a Demo</ButtonLink>

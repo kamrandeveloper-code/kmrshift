@@ -1,6 +1,6 @@
 import { Breadcrumbs, container, PageHero } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
-import { contactEmail } from "@/lib/site";
+import { contactEmail, siteImages } from "@/lib/site";
 
 export const metadata = pageMetadata({ title: "Privacy Policy", description: "How KMR Shift handles website enquiries and product-related personal data, including contact, retention and security principles.", path: "/privacy" });
 
@@ -18,7 +18,7 @@ const sections = [
 export default function PrivacyPage() {
   return <>
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Privacy", href: "/privacy" }]} />
-    <PageHero eyebrow="Privacy" title="Privacy, in plain language." description="This page explains how KMR Shift handles website enquiries and product-related information. It is general information, not legal advice." primaryHref="/contact" primaryLabel="Contact KMR Shift" secondaryHref="/data-security" secondaryLabel="Data Security" />
+    <PageHero eyebrow="Privacy" title="Privacy, in plain language." description="This page explains how KMR Shift handles website enquiries and product-related information. It is general information, not legal advice." primaryHref="/contact" primaryLabel="Contact KMR Shift" secondaryHref="/data-security" secondaryLabel="Data Security" image={siteImages.database} imageLabel="Your data, handled carefully" imageChips={["Access control", "No data selling"]} />
     <section className="border-b border-rule"><div className={`${container} max-w-4xl py-16 sm:py-20`}>
       <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted">Last updated 17 December 2026</p>
       <div className="mt-10 divide-y divide-rule border-y border-rule">

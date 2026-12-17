@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { contactEmail, emailjsConfig } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error" | "mailto";
-const inputClass = "block w-full rounded-xs border border-rule bg-surface px-3.5 py-3 text-[15px] text-obsidian placeholder:text-muted/70 transition-colors duration-200 hover:border-obsidian/25 focus:border-brand focus:outline-none focus-visible:outline-none";
+const inputClass = "block min-h-12 w-full rounded-xs border border-rule bg-surface px-3.5 py-3 text-[15px] text-obsidian placeholder:text-muted/70 transition-colors duration-200 hover:border-obsidian/25 focus:border-brand focus:outline-none focus-visible:outline-none";
 const interests = [
   "AI Assisted Dental Clinic demo",
   "Pharmacy software demo",
@@ -55,7 +55,7 @@ export function ContactForm({ defaultInterest = "Other", submitLabel = "Send Mes
     return (
       <div role="status" className="border border-rule bg-surface p-8 sm:p-10">
         <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted"><span aria-hidden="true" className="size-1.5 bg-brand" />Message received</p>
-        <p className="mt-5 font-display text-2xl font-medium text-obsidian">Thanks — your message is in.</p>
+        <p className="mt-5 flex items-center gap-3 font-display text-2xl font-medium text-obsidian"><span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-brand text-lg font-bold text-brand-foreground">✓</span>Thanks — your message is in.</p>
         <p className="mt-3 leading-relaxed text-muted">We will review the details and reply from {contactEmail}.</p>
       </div>
     );
@@ -63,40 +63,41 @@ export function ContactForm({ defaultInterest = "Other", submitLabel = "Send Mes
 
   return (
     <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2" aria-label="Contact KMR Shift">
-      <Field label="Name" htmlFor={id("name")}><input id={id("name")} name="name" type="text" autoComplete="name" required className={inputClass} /></Field>
-      <Field label="Work email" htmlFor={id("email")}><input id={id("email")} name="email" type="email" autoComplete="email" required className={inputClass} /></Field>
-      <Field label="Company or clinic" htmlFor={id("company")}><input id={id("company")} name="company" type="text" autoComplete="organization" className={inputClass} /></Field>
+      <Field label="Name" htmlFor={id("name")} required><input id={id("name")} name="name" type="text" autoComplete="name" required className={inputClass} /></Field>
+      <Field label="Work email" htmlFor={id("email")} required help="We reply to this address from info@kmrshift.com."><input id={id("email")} name="email" type="email" autoComplete="email" required aria-describedby={`${id("email")}-help`} className={inputClass} /></Field>
+      <Field label="Company or clinic" htmlFor={id("company")} help="Optional, but it helps us prepare the right demo."><input id={id("company")} name="company" type="text" autoComplete="organization" className={inputClass} /></Field>
       <Field label="I am interested in" htmlFor={id("interest")}>
         <select id={id("interest")} name="interest" defaultValue={defaultInterest} className={inputClass}>
           {interests.map((interest) => <option key={interest} value={interest}>{interest}</option>)}
         </select>
       </Field>
-      <Field label="Current system or process" htmlFor={id("system")} className="sm:col-span-2">
-        <input id={id("system")} name="system" type="text" placeholder="e.g. phone bookings, Access, spreadsheets, current POS" className={inputClass} />
+      <Field label="Current system or process" htmlFor={id("system")} className="sm:col-span-2" help="Example: phone bookings, spreadsheets, Access, current POS or WhatsApp only.">
+        <input id={id("system")} name="system" type="text" placeholder="e.g. phone bookings, Access, spreadsheets, current POS" aria-describedby={`${id("system")}-help`} className={inputClass} />
       </Field>
-      <Field label="What should we know?" htmlFor={id("message")} className="sm:col-span-2">
-        <textarea id={id("message")} name="message" rows={5} required placeholder="Team size, pain points, timeline and what success looks like…" className={`${inputClass} resize-y`} />
+      <Field label="What should we know?" htmlFor={id("message")} className="sm:col-span-2" required help="Team size, main pain point and timeline are enough for a first reply.">
+        <textarea id={id("message")} name="message" rows={5} required placeholder="Team size, pain points, timeline and what success looks like…" aria-describedby={`${id("message")}-help`} className={`${inputClass} resize-y`} />
       </Field>
       <div aria-hidden="true" className="hidden"><input name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p aria-live="polite" className="text-sm text-muted">
+        <p aria-live="polite" role={status === "error" ? "alert" : undefined} className="text-sm text-muted">
           {status === "error" ? <span className="text-[#b92b05]">Something went wrong. Email <a href={`mailto:${contactEmail}`} className="underline">{contactEmail}</a>.</span>
             : status === "mailto" ? <>Your email app should open with the message ready to send to {contactEmail}.</>
             : configured ? "We reply from info@kmrshift.com." : "Submitting opens your email app addressed to info@kmrshift.com."}
         </p>
         <button type="submit" disabled={status === "sending"} className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-[15px] font-semibold text-brand-foreground transition-colors hover:bg-brand-hover disabled:cursor-wait disabled:opacity-70">
-          {status === "sending" ? "Sending…" : submitLabel}<span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
+          {status === "sending" ? <><span aria-hidden="true" className="loading-spinner size-4 rounded-full border-2 border-obsidian/25 border-t-obsidian" />Sending…</> : <>{submitLabel}<span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span></>}
         </button>
       </div>
     </form>
   );
 }
 
-function Field({ label, htmlFor, className = "", children }: { label: string; htmlFor: string; className?: string; children: ReactNode }) {
+function Field({ label, htmlFor, className = "", help, required = false, children }: { label: string; htmlFor: string; className?: string; help?: string; required?: boolean; children: ReactNode }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="mb-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{label}</label>
+      <label htmlFor={htmlFor} className="mb-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{label}{required ? <span aria-hidden="true" className="text-brand"> *</span> : null}</label>
       {children}
+      {help ? <p id={`${htmlFor}-help`} className="mt-2 text-sm leading-relaxed text-muted">{help}</p> : null}
     </div>
   );
 }

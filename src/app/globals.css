@@ -167,3 +167,11 @@ details[open] .faq-panel { grid-template-rows: 1fr; }
   body[data-motion-ready="true"] [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
   .marquee-track { animation: none; }
 }
+
+.nav-link-active::after { transform: scaleX(1); }
+.workflow-chip { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.workflow-chip:hover { transform: translateY(-3px); border-color: rgb(253 62 8 / .55); box-shadow: 0 16px 30px -24px rgb(9 9 11 / .45); }
+@keyframes kmr-spin { to { transform: rotate(360deg); } }
+.loading-spinner { animation: kmr-spin .8s linear infinite; }
+::placeholder { opacity: 1; }
+input, select, textarea { scroll-margin-top: 110px; }
